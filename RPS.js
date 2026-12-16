@@ -27,7 +27,7 @@ function playerChoice(){
         }
     }
 
-    console.log(choice);
+    return choice;
 }
 
 playerChoice()
