@@ -13,7 +13,7 @@ function getComputerChoice(){
 
 
 
-function playerChoice(){
+function getplayerChoice(){
     let choice;
     for(;;){
         choice = prompt("Rock/Paper/Scissors: ");
@@ -33,8 +33,6 @@ function playerChoice(){
 
 
 
-let player = 0;
-let robot = 0;
 
 
 
@@ -42,22 +40,68 @@ function playRound(humanChoice, computerChoice) {
     const p1 = humanChoice;
     const r = computerChoice;
 
-    if(p1 === robot){
+    if(p1 === r){
         return;
     }
 
     else if(p1 == "rock" && r == "scissors" || p1 == "scissors" && r == "paper" || p1 == "paper" && r == "rock"){
-        player +=1;
-        return;
+        return "p1win";
     }
-    else {
-        robot +=1;
-        return;
+    else{
+        return "rwin";
     }
-    }
+}
 
 
-const humanSelection = getHumanChoice();
-const computerSelection = getComputerChoice();
 
-playRound(humanSelection, computerSelection);
+
+
+function playGame(){
+    let player = 0;
+    let robot = 0;
+    let score;
+    let result;
+    let select;
+    
+
+    while(robot < 3 && player < 3){
+        const humanSelection = getplayerChoice();
+        const computerSelection = getComputerChoice();
+        score = playRound(humanSelection, computerSelection);
+        if(score =="p1win"){
+            player++;
+            alert(`round won!! score:   player:${player} robot:${robot}`);
+            
+        }
+        else if(score =="rwin"){
+            robot++;
+            alert(`round lost!! score:   player:${player} robot:${robot}`);
+        }
+        else{
+            alert("draw");
+        }
+    }
+
+    if(player === 3){
+        result = "You win!!\nPlay again? (Y/N)";
+    }
+    else if(robot === 3){
+        result = "You lose!!\nTry again? (Y/N)";
+    }
+    
+    while(true){
+    select = prompt(result);
+    if(select.toLocaleLowerCase()==="y"){
+        playGame();
+    }
+    else if(select.toLocaleLowerCase()==="n"){
+        break;
+    }
+    else{
+        alert("Y to play again N to exit");
+    }
+}
+
+}
+
+playGame();
