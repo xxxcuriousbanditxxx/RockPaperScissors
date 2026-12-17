@@ -30,11 +30,34 @@ function playerChoice(){
     return choice;
 }
 
-playerChoice()
 
-function score(){
-    
-}
+
 
 let player = 0;
 let robot = 0;
+
+
+
+function playRound(humanChoice, computerChoice) {
+    const p1 = humanChoice;
+    const r = computerChoice;
+
+    if(p1 === robot){
+        return;
+    }
+
+    else if(p1 == "rock" && r == "scissors" || p1 == "scissors" && r == "paper" || p1 == "paper" && r == "rock"){
+        player +=1;
+        return;
+    }
+    else {
+        robot +=1;
+        return;
+    }
+    }
+
+
+const humanSelection = getHumanChoice();
+const computerSelection = getComputerChoice();
+
+playRound(humanSelection, computerSelection);
