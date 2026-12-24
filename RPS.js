@@ -16,7 +16,7 @@ function getComputerChoice(){
 function getplayerChoice(){
     let choice;
     for(;;){
-        choice = prompt("Rock/Paper/Scissors: ");
+        
         choice.toLocaleLowerCase();
         if(choice=="rock"|choice=="paper"|choice=="scissors"){
             break;
@@ -29,7 +29,6 @@ function getplayerChoice(){
 
     return choice;
 }
-
 
 
 
